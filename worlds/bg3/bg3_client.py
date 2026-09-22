@@ -59,6 +59,7 @@ bossmap = {
 HEARTBEAT_INTERVAL = 5.0        # seconds between heartbeat_client.json writes
 GAME_STALE_SECONDS = 15.0       # 3x the mod's 5 s heartbeat cadence
 WATCHER_INTERVAL = 1.0          # out-file poll; the mod reacts to us via gen_in
+CORRUPT_STRIKES = 3             # identical unparseable reads before we call a file corrupt
 
 
 def atomic_write_text(path: str, text: str) -> None:
@@ -136,15 +137,27 @@ class BG3Context(CommonContext):
         self._game_beat_changed_at: float = 0.0
         self._warned_unknown_items: typing.Set[str] = set()
         self._watcher_errors_seen: typing.Set[str] = set()
+        # read_json_list bookkeeping, keyed by path: last successfully parsed
+        # content, and (raw bytes, strike count) for a file that won't parse.
+        self._json_last_good: typing.Dict[str, list] = {}
+        self._json_bad: typing.Dict[str, typing.Tuple[bytes, int]] = {}
         self._instance_lock = None
         # self.game_communication_path: files go in this path to pass data between us and the actual game
         game_options = BG3World.settings
 
         appdata_bg3 = ""
+        # Raw (unresolved) root_directory as loaded from host.yaml, read without
+        # triggering Group.__getattribute__'s browse prompt. If the user picks a
+        # folder that turns out to be wrong, we restore this so the bad pick isn't
+        # autosaved to host.yaml at exit (which would suppress the prompt forever).
+        original_root = object.__getattribute__(game_options, "root_directory")
+        original_changed = game_options._changed
+        used_root_setting = False
         if "localappdata" in os.environ:
             appdata_bg3 = os.path.join(os.environ['localappdata'], "Larian Studios", "Baldur's Gate 3")
         else:
             try:
+                used_root_setting = True
                 appdata_bg3 = game_options.root_directory
             except FileNotFoundError:
                 print_error_and_close("BG3Client couldn't detect a path to the Baldur's Gate 3 folder.\n"
@@ -156,6 +169,9 @@ class BG3Context(CommonContext):
         self.se_bg3 = os.path.expandvars(os.path.join(appdata_bg3, "Script Extender"))
 
         if not os.path.isdir(self.se_bg3):
+            if used_root_setting:
+                game_options.root_directory = original_root
+                game_options._changed = original_changed
             print_error_and_close(f"BG3Client couldn't find the Script Extender folder in your BG3 install.\n"
                                   f"Please make sure Script Extender has been installed, and BG3 "
                                   f"has been run at least once since.")
@@ -229,6 +245,53 @@ class BG3Context(CommonContext):
                     except OSError:
                         pass
 
+    def read_json_list(self, path: str) -> typing.Optional[list]:
+        """Read a JSON array the mod writes. Returns None if the file is
+        missing or unreadable *this* poll (caller just tries again later).
+
+        A bad parse is usually a torn read of the mod's truncate-then-write
+        and fixes itself next poll. If the same unparseable bytes persist for
+        CORRUPT_STRIKES polls, the file is really corrupt (e.g. empty or
+        NUL-filled after a crash). That also blocks the mod, which appends by
+        read-modify-write and gives up on a bad parse, so we back the file up
+        and restore the last content we successfully read (or [])."""
+        try:
+            with open(path, 'rb') as f:
+                raw = f.read()
+        except OSError:
+            return None
+        try:
+            data = json.loads(raw)
+            if not isinstance(data, list):
+                raise ValueError(f"expected a JSON array, got {type(data).__name__}")
+        except ValueError as err:
+            prev_raw, strikes = self._json_bad.get(path, (None, 0))
+            strikes = strikes + 1 if raw == prev_raw else 1
+            if strikes < CORRUPT_STRIKES:
+                self._json_bad[path] = (raw, strikes)
+                return None
+            self._json_bad.pop(path, None)
+            restored = self._json_last_good.get(path, [])
+            backup = path + ".corrupt"
+            try:
+                with open(backup, 'wb') as f:
+                    f.write(raw)
+            except OSError:
+                backup = None
+            atomic_write_json(path, restored)
+            name = os.path.basename(path)
+            logger.warning(f"{name} was unreadable ({err}) and has been reset"
+                           + (f" to the {len(restored)} entries last read from it" if restored else "")
+                           + (f"; the bad copy was saved as {os.path.basename(backup)}." if backup else "."))
+            if name.endswith(self.comm_file_locations_checked):
+                logger.warning("Some location checks may have been lost due to file io failure. "
+                               "If a location you already completed doesn't show as checked, "
+                               "you may need to reload an earlier save to clear it again. Very sorry for the trouble.")
+            data = restored
+        self._json_bad.pop(path, None)
+        self._json_last_good[path] = data
+        return data
+
     @staticmethod
     def apply_item_suffixes(received_items: List[str]) -> List[str]:
         levelcounter = count()
@@ -238,7 +301,6 @@ class BG3Context(CommonContext):
         progressivemoonlightcounter = count()
         return [f"LevelUp<{next(levelcounter)}>" if item == "LevelUp"
                 else f"{item}-{next(goldcounter)}" if item[:4] == "Gold"
-                else f"{item}-2e51b930-c9fd-41f2-8013-02c92e990de2-{next(trapcounter)}" if item[:12] == "Trap-Monster"
                 else f"{item}-{next(trapcounter)}" if item[:4] == "Trap"
                 else f"{item}-{next(progressivemoonlightcounter)}" if item == "Gate-ProgressiveMoonlightTowers"
                 else f"Dupe-{next(fillercounter):04}-{item}" if IS_DUPEABLE.get(item, False)
@@ -378,10 +440,16 @@ async def game_watcher(ctx: BG3Context):
             await process_command_file(ctx)
 
             if ctx.seed_name:
+                # Someone deleted the items file (usually a player trying to
+                # fix something by hand). Don't wait for the next
+                # ReceivedItems; regenerate it from what we already have.
+                if ctx.slot is not None and not os.path.isfile(
+                        os.path.join(ctx.se_bg3, ctx.seed_name + ctx.comm_file_sent_items)):
+                    logger.warning(f"{ctx.seed_name + ctx.comm_file_sent_items} went missing; rewriting it.")
+                    ctx.write_items_files()
                 path = os.path.join(ctx.se_bg3, ctx.seed_name + ctx.comm_file_locations_checked)
                 if (os.path.isfile(path)):
-                    with open(path, 'r') as f:
-                        bg3LocationsToSend = json.load(f)
+                    bg3LocationsToSend = ctx.read_json_list(path) or []
                 else:
                     atomic_write_text(path, "[]")
                 if goal != -1:
@@ -449,8 +517,7 @@ async def game_watcher(ctx: BG3Context):
                         ctx.finished_game = True
                 path = os.path.join(ctx.se_bg3, ctx.deathlink_out)
                 if (os.path.isfile(path) and ctx.has_death_link):
-                    with open(path, 'r') as file:
-                        deaths = json.load(file)
+                    deaths = ctx.read_json_list(path)
                     if deaths and ctx.slot is not None:
                         for death in deaths:
                             await ctx.send_death(f"{ctx.player_names[ctx.slot]} had {death} hang out with Jergal for a bit.")
@@ -469,6 +536,7 @@ async def game_watcher(ctx: BG3Context):
                             if death in remaining:
                                 remaining.remove(death)
                         atomic_write_json(path, remaining)
+                        ctx._json_last_good[path] = remaining
 
             await asyncio.sleep(WATCHER_INTERVAL)
 

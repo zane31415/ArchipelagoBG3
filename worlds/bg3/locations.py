@@ -79,8 +79,11 @@ def create_regular_locations(world: BG3World) -> None:
 
     east_act2 = world.get_region("East Act 2")
     west_act2 = world.get_region("West Act 2")
+    masons_guild = world.get_region("Reithwin's Mason's Guild")
     last_light = world.get_region("Last Light Inn")
+    last_light_basement = world.get_region("Last Light Basement")
     moonrise = world.get_region("Moonrise Towers")
+    moonrise_rooftop = world.get_region("Moonrise Rooftop")
     shar_gauntlet = world.get_region("Gauntlet of Shar")
     mindflayer = world.get_region("Mindflayer Colony")
 
@@ -221,12 +224,26 @@ def create_regular_locations(world: BG3World) -> None:
             west_act2_location = get_location_names_with_ids(west_act2_location_names)
             west_act2.add_locations(west_act2_location, BG3Location)
 
+            masons_guild_location_names = []
+            for loc in allowed_locs:
+                if (loc[2] == 'masons_guild' and isSanityActive(loc[1], world)):
+                    masons_guild_location_names.append(loc[0])
+            masons_guild_location = get_location_names_with_ids(masons_guild_location_names)
+            masons_guild.add_locations(masons_guild_location, BG3Location)
+
             last_light_location_names = []
             for loc in allowed_locs:
                 if (loc[2] == 'last_light' and isSanityActive(loc[1], world)):
                     last_light_location_names.append(loc[0])
             last_light_locations = get_location_names_with_ids(last_light_location_names)
             last_light.add_locations(last_light_locations, BG3Location)
+
+            last_light_basement_location_names = []
+            for loc in allowed_locs:
+                if (loc[2] == 'last_light_basement' and isSanityActive(loc[1], world)):
+                    last_light_basement_location_names.append(loc[0])
+            last_light_basement_locations = get_location_names_with_ids(last_light_basement_location_names)
+            last_light_basement.add_locations(last_light_basement_locations, BG3Location)
 
             shar_gauntlet_location_names = []
             for loc in allowed_locs:
@@ -241,6 +258,13 @@ def create_regular_locations(world: BG3World) -> None:
                     moonrise_location_names.append(loc[0])
             moonrise_locations = get_location_names_with_ids(moonrise_location_names)
             moonrise.add_locations(moonrise_locations, BG3Location)
+
+            moonrise_rooftop_location_names = []
+            for loc in allowed_locs:
+                if (loc[2] == 'moonrise_rooftop' and isSanityActive(loc[1], world)):
+                    moonrise_rooftop_location_names.append(loc[0])
+            moonrise_rooftop_locations = get_location_names_with_ids(moonrise_rooftop_location_names)
+            moonrise_rooftop.add_locations(moonrise_rooftop_locations, BG3Location)
 
             mindflayer_location_names = []
             for loc in allowed_locs:

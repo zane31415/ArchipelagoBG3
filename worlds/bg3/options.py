@@ -102,7 +102,6 @@ class KillSanityStrictness(Choice):
     Normal: Only kills count. This is the default.
     Relaxed: As long as they die, it counts.
     """
-    visibility = Visibility.none
     display_name = "Killsanity Strictness"
     option_strict = 0
     option_normal = 1
@@ -191,6 +190,17 @@ class Deathlink(Toggle):
     """
     display_name = "Deathlink"
     default = False
+
+class DeathlinkConsequence(Choice):
+    """
+    If Deathlink is on, determines what happens when a player receives a deathlink.
+    Kill: The player dies immediately.
+    Knockout: The player is knocked out.
+    """
+    display_name = "Deathlink Consequence"
+    option_kill = 0
+    option_knockout = 1
+    default = option_kill
 
 class AdditionalLevelFragments(Range):
     """
@@ -287,13 +297,11 @@ class LocalFillPercent(Range):
 
 class EnabledTraps(OptionSet):
     """
-    Which kinds of traps should be enabled. Currently monster spawns do not scale to level.
-    Only Monster, Bleeding and Stun are implemented by the game mod right now; the others
-    are stripped from the pool at generation (with a warning) until the mod supports them.
+    Which kinds of traps should be enabled.
     """
-    valid_keys = ["Monster", "Bleeding", "Stun", "Confusion", "Sussur", "Clown", "Overburdened"]
+    valid_keys = ["Monster", "Bleeding", "Stun", "Blinded", "Confusion", "Sussur", "Clown"]
     display_name = "Enabled Trap List"
-    default = {"Monster", "Bleeding", "Stun"}
+    default = {"Monster", "Bleeding", "Stun", "Blinded", "Confusion", "Sussur", "Clown"}
 
 class BlockEntrances(Toggle):
     """
@@ -363,6 +371,7 @@ class BG3Options(PerGameCommonOptions):
     statsanity_boost_by: StatSanityBoostBy
     characters_in_logic: CharactersInLogic
     deathlink: Deathlink
+    deathlink_consequence: DeathlinkConsequence
     sync_method: SyncMethod
     add_act1a_treasure: AddAct1ATreasure
     add_act1b_treasure: AddAct1BTreasure

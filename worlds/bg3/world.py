@@ -62,7 +62,7 @@ class BG3World(World):
     # YAML, and re-applied in generate_early during the UT re-gen pass.
     # Keep in sync with the option reads in items.py / locations.py.
     _UT_GEN_OPTION_KEYS: ClassVar = (
-        "goal", "sync_method", "user_defined_fights", "deathlink",
+        "goal", "sync_method", "user_defined_fights", "deathlink", "deathlink_consequence",
         "killsanity", "killsanity_strictness", "questsanity", "containersanity",
         "statsanity", "statsanity_boost_by", "characters_in_logic",
         "add_act1a_treasure", "add_act1b_treasure",
@@ -203,6 +203,11 @@ class BG3World(World):
         # If you need access to the player's chosen options on the client side, there is a helper for that.
         slot_data = self.options.as_dict(*self._UT_GEN_OPTION_KEYS)
         slot_data["death_link"] = slot_data.pop("deathlink")
+        slot_data["death_link_consequence"] = slot_data.pop("deathlink_consequence")
+        # Not in _UT_GEN_OPTION_KEYS: it does not affect generation, so UT must not
+        # replay it. The mod still needs it - devDebugOnly gates debug.json and the
+        # containers_dump.json coordinate anchors - so it is added here directly.
+        slot_data["dev_debug_on"] = bool(self.options.dev_debug_on)
         slot_data["seed_name"] = str(self.multiworld.seed_name)
         return slot_data
 

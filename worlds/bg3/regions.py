@@ -47,9 +47,11 @@ def _build_rule(
             else:
                 checks.append(lambda state: state.has("Underdark", player))
         elif (block_items[0] == "Moonlight Towers"):
-            checks.append(lambda state: state.has("Progressive Moonlight Towers", player, 4))
+            checks.append(lambda state: state.has("Progressive Moonlight Towers", player, 1))
+        elif (block_items[0] == "Moonlight Rooftop"):
+            checks.append(lambda state: state.has("Progressive Moonlight Towers", player, 2))
         elif (block_items[0] == "Mindflayer"):
-            checks.append(lambda state: state.has("Progressive Moonlight Towers", player, 5))
+            checks.append(lambda state: state.has("Progressive Moonlight Towers", player, 3))
         else:
             for item in block_items:
                 checks.append(lambda state, _i=item: state.has(_i, player))
@@ -108,8 +110,11 @@ def create_all_regions(world: BG3World) -> None:
 
     east_act2 = Region("East Act 2", world.player, world.multiworld)
     west_act2 = Region("West Act 2", world.player, world.multiworld)
+    masons_guild = Region("Reithwin's Mason's Guild", world.player, world.multiworld)
     last_light = Region("Last Light Inn", world.player, world.multiworld)
+    last_light_basement = Region("Last Light Basement", world.player, world.multiworld)
     moonrise = Region("Moonrise Towers", world.player, world.multiworld)
+    moonrise_rooftop = Region("Moonrise Rooftop", world.player, world.multiworld)
     shar_gauntlet = Region("Gauntlet of Shar", world.player, world.multiworld)
     mindflayer = Region("Mindflayer Colony", world.player, world.multiworld)
 
@@ -134,7 +139,7 @@ def create_all_regions(world: BG3World) -> None:
 
     # Let's put all these regions in a list.
     regions = [tutorial, beach, crypt, grove, blighted_village, underwell, goblin_camp, inside_goblin_camp, waukeen, zhentarim_basement, hag, underdark, grymforge, monastery, creche, \
-            east_act2, west_act2, last_light, moonrise, shar_gauntlet, mindflayer, \
+            east_act2, west_act2, masons_guild, last_light, last_light_basement, moonrise, moonrise_rooftop, shar_gauntlet, mindflayer, \
             astral, rivington, wyrms_crossing, lower_city, lower_city_sewers, ancient_lair, undercity_ruins, elfsong_basement, murder_tribunal, endgame, iron_throne]
 
     # We now need to add these regions to multiworld.regions so that AP knows about their existence.
@@ -161,8 +166,11 @@ def connect_regions(world: BG3World) -> None:
 
     east_act2 = world.get_region("East Act 2")
     west_act2 = world.get_region("West Act 2")
+    masons_guild = world.get_region("Reithwin's Mason's Guild")
     last_light = world.get_region("Last Light Inn")
+    last_light_basement = world.get_region("Last Light Basement")
     moonrise = world.get_region("Moonrise Towers")
+    moonrise_rooftop = world.get_region("Moonrise Rooftop")
     shar_gauntlet = world.get_region("Gauntlet of Shar")
     mindflayer = world.get_region("Mindflayer Colony")
 
@@ -201,11 +209,14 @@ def connect_regions(world: BG3World) -> None:
             and world.options.goal != world.options.goal.option_act1_user_defined_fights):
             _connect(monastery, east_act2, "Monastery to East Act 2", world, level_fragments=22, block_items=["Act 2"]) # Level 8
             _connect(grymforge, east_act2, "Grymforge to East Act 2", world, level_fragments=22, block_items=["Goblin Camp", "Act 2"]) # Level 8
-            _connect(east_act2, west_act2, "East Act 2 to West Act 2", world, level_fragments=26, block_items=["Reithwin's Mason's Guild"]) # Level 9
-            _connect(east_act2, last_light, "East Act 2 to Last Light Inn", world, level_fragments=26, block_items=["Last Light Basement"]) # Level 9
+            _connect(east_act2, west_act2, "East Act 2 to West Act 2", world, level_fragments=26) # Level 9
+            _connect(west_act2, masons_guild, "West Act 2 to Reithwin's Mason's Guild", world, level_fragments=26, block_items=["Reithwin's Mason's Guild"]) # Level 9
+            _connect(east_act2, last_light, "East Act 2 to Last Light Inn", world, level_fragments=26) # Level 9
+            _connect(last_light, last_light_basement, "Last Light Inn to Last Light Basement", world, level_fragments=26, block_items=["Last Light Basement"])
             _connect(west_act2, moonrise, "West Act 2 to Moonrise Towers", world, block_items=["Moonlight Towers"])
             _connect(west_act2, shar_gauntlet, "West Act 2 to Gauntlet of Shar", world, block_items=["Underdark", "Grymforge", "Shar Trials"])
-            _connect(shar_gauntlet, mindflayer, "Gauntlet of Shar to Mindflayer Colony", world, level_fragments=30, block_items=["Mindflayer"]) # Level 10
+            _connect(shar_gauntlet, moonrise_rooftop, "Gauntlet of Shar to Moonrise Rooftop", world, block_items=["Moonlight Rooftop"])
+            _connect(moonrise_rooftop, mindflayer, "Moonrise Rooftop to Mindflayer Colony", world, level_fragments=30, block_items=["Mindflayer"]) # Level 10
 
             if (world.options.goal != world.options.goal.option_kill_myrkul
                 and world.options.goal != world.options.goal.option_act2_user_defined_fights):

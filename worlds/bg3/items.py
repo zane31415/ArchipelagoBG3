@@ -31,21 +31,21 @@ TRAP_OPTIONS = [
     ["Confusion Trap", "Trap-Confusion"],
     ["Sussur Trap", "Trap-Sussur"],
     ["Clown Trap", "Trap-Clown"],
-    ["Overburdened Trap", "Trap-Overburdened"]
+    ["Blinded Trap", "Trap-Blinded"]
 ]
 
 # Traps the game mod actually implements. The others are silently consumed
 # with no effect by the mod's Lua, so generation strips them from the pool
 # (with a warning) rather than handing out items that do nothing.
-IMPLEMENTED_TRAPS = {"Monster", "Bleeding", "Stun"}
+IMPLEMENTED_TRAPS = {"Monster", "Bleeding", "Stun", "Blinded", "Confusion", "Sussur", "Clown"}
 TRAP_KEY_TO_ITEM_NAME = {
     "Monster": "Monster Spawn Trap",
     "Bleeding": "Bleeding Trap",
     "Stun": "Stunned Trap",
+    "Blinded": "Blinded Trap",
     "Confusion": "Confusion Trap",
     "Sussur": "Sussur Trap",
     "Clown": "Clown Trap",
-    "Overburdened": "Overburdened Trap",
 }
 
 #[game item name, id in BG3, int id in AP, classification, filter level]
@@ -187,8 +187,6 @@ def create_all_items(world: BG3World) -> None:
                 itempool += [world.create_item("Last Light Basement")]
                 itempool += [world.create_item("Reithwin's Mason's Guild")]
                 itempool += [world.create_item("Shar Trials")]
-                itempool += [world.create_item("Progressive Moonlight Towers")]
-                itempool += [world.create_item("Progressive Moonlight Towers")]
                 itempool += [world.create_item("Progressive Moonlight Towers")]
                 itempool += [world.create_item("Progressive Moonlight Towers")]
                 itempool += [world.create_item("Progressive Moonlight Towers")]

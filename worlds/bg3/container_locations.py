@@ -28,7 +28,7 @@ playthrough, so an item placed there would be lost.
 """
 from __future__ import annotations
 
-from .containers import BG3_CONTAINER_LIST, REGION_DISPLAY, location_name, select
+from .containers import BG3_CONTAINER_LIST, REGION_DISPLAY, location_name, logic_region, select
 
 CONTAINER_ID_BASE = 100000
 
@@ -60,6 +60,6 @@ CONTAINER_GAME_EVENT_TO_LOCATIONS = {
 # Fourth field is the character-tag list create_regular_locations filters on;
 # containers are never character-specific, so it is always empty.
 CONTAINER_LOCATION_ID_REGION = [
-    [container_location_name(row), container_location_id(row), row[5], []]
+    [container_location_name(row), container_location_id(row), logic_region(row), []]
     for row in select()
 ]
