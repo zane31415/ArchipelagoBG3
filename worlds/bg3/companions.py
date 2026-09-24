@@ -5,7 +5,9 @@ companion's camp outfit (body + shoes + underwear) and a random starting class.
 Nothing here affects generation. The roll is sent in slot_data as
 "companion_shuffle" and the mod applies it when a companion is recruited for
 the first time (Lua: PROC_CheckFirstTimeRecruited listener). A mod build that
-doesn't know the key ignores it.
+doesn't know the key ignores it. The two halves are gated by the
+randomize_companion_classes / randomize_companion_clothes options; see
+BG3World.get_companion_shuffle for how a disabled half is dropped.
 
 The class change works by pointing the companion's Origin record at the rolled
 class/subclass right before the game's own RequestInitialLevel runs, so the

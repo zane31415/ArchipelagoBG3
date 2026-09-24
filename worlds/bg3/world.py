@@ -91,8 +91,17 @@ class BG3World(World):
     _companion_shuffle: dict[str, dict[str, Any]] | None = None
 
     def get_companion_shuffle(self) -> dict[str, dict[str, Any]]:
+        # Both halves are always rolled, then the disabled one is dropped, so
+        # turning one option off doesn't reroll the other. Empty when both are off.
         if self._companion_shuffle is None:
-            self._companion_shuffle = companions.roll(self.random)
+            classes = bool(self.options.randomize_companion_classes)
+            clothes = bool(self.options.randomize_companion_clothes)
+            shuffle = {}
+            if classes or clothes:
+                for name, roll in companions.roll(self.random).items():
+                    shuffle[name] = {k: v for k, v in roll.items()
+                                     if (k == "outfit" and clothes) or (k != "outfit" and classes)}
+            self._companion_shuffle = shuffle
         return self._companion_shuffle
 
     def generate_early(self) -> None:
@@ -218,16 +227,26 @@ class BG3World(World):
         # containers_dump.json coordinate anchors - so it is added here directly.
         slot_data["dev_debug_on"] = bool(self.options.dev_debug_on)
         slot_data["seed_name"] = str(self.multiworld.seed_name)
-        # Not an option and not replayed by UT: cosmetic/class roll the mod
-        # applies on each companion's first recruit.
+        # Not in _UT_GEN_OPTION_KEYS either: the mod applies these on each
+        # companion's first recruit; they don't touch generation. An entry
+        # missing "outfit" or "class_uuid" means that half is off.
+        slot_data["randomize_companion_classes"] = bool(self.options.randomize_companion_classes)
+        slot_data["randomize_companion_clothes"] = bool(self.options.randomize_companion_clothes)
         slot_data["companion_shuffle"] = self.get_companion_shuffle()
         return slot_data
 
     def write_spoiler(self, spoiler_handle) -> None:
+        shuffle = self.get_companion_shuffle()
+        if not shuffle:
+            return
         spoiler_handle.write(f"\n\nCompanion shuffle ({self.player_name}):\n")
-        for name, roll in self.get_companion_shuffle().items():
-            spoiler_handle.write(f"    {name}: {roll['class']} ({roll['subclass']}), "
-                                 f"wearing {roll['outfit']}'s camp clothes\n")
+        for name, roll in shuffle.items():
+            parts = []
+            if "class" in roll:
+                parts.append(f"{roll['class']} ({roll['subclass']})")
+            if "outfit" in roll:
+                parts.append(f"wearing {roll['outfit']}'s camp clothes")
+            spoiler_handle.write(f"    {name}: {', '.join(parts)}\n")
 
     def generate_output(self, output_directory: str) -> None:
         # Emit a .apbg3 connect file next to the other seed output. The

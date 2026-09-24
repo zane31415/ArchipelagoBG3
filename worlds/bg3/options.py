@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from Options import Choice, PerGameCommonOptions, Range, Toggle, OptionSet, Visibility
+from Options import Choice, DefaultOnToggle, PerGameCommonOptions, Range, Toggle, OptionSet, Visibility
 
 class Goal(Choice):
     """
@@ -311,6 +311,23 @@ class BlockEntrances(Toggle):
     display_name = "Block Entrances"
     default = False
 
+class RandomizeCompanionClasses(Toggle):
+    """
+    If true, each recruitable companion starts at a random class and subclass instead of their
+    usual one (Lae'zel the Wizard, Karlach the Bard, ...). Applied when they are first recruited;
+    only level 1 is built for you, later levels are yours to pick. Your own character is never
+    changed. Experimental.
+    """
+    display_name = "Randomize Companion Classes"
+    default = False
+
+class RandomizeCompanionClothes(DefaultOnToggle):
+    """
+    If true, each recruitable companion wears another companion's camp clothes, shoes and
+    underwear, applied when they are first recruited. Your own character is never changed.
+    """
+    display_name = "Randomize Companion Clothes"
+
 class DevDebugOn(Toggle):
     """
     If true, logs debug items in debug.json
@@ -384,6 +401,8 @@ class BG3Options(PerGameCommonOptions):
     local_fill_percent: LocalFillPercent
     enabled_traps: EnabledTraps
     block_entrances: BlockEntrances
+    randomize_companion_classes: RandomizeCompanionClasses
+    randomize_companion_clothes: RandomizeCompanionClothes
     dev_debug_on: DevDebugOn
 #    objects_as_checks: ObjectsAsChecks
 #    feats_as_items: FeatsAsItems
