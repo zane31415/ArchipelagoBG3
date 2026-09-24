@@ -127,10 +127,11 @@ class QuestSanity(Choice):
 class ContainerSanity(Choice):
     """
     Whether opening containers should be locations. Only value 2 does anything: it turns every
-    openable container placed in a Prologue/Act 1-3 level into a check (~9850 of them).
-    Exists for testing. Don't do this. Very unstable, likely broken.
+    openable container placed in a Prologue/Act 1-3 level into a check (~11,700 of them,
+    skeletons and bone piles included). Exists for testing. Don't do this. Very unstable,
+    likely broken.
 
-    Containersanity location count - Halsin: 1799, Wwargaz: 2556, Myrkul: 4809, Netherbrain: 9972
+    Containersanity location count - Halsin: 1878, Wwargaz: 2969, Myrkul: 6056, Netherbrain: 12054
     """
     display_name = "Containersanity"
     option_off = 0
