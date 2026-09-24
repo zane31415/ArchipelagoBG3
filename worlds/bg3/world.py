@@ -9,7 +9,7 @@ from Options import OptionError
 from worlds.AutoWorld import World
 
 # Imports of your world's files must be relative.
-from . import items, locations, options, regions, rules, web_world, settings
+from . import companions, items, locations, options, regions, rules, web_world, settings
 
 
 # The world class is the heart and soul of an apworld implementation.
@@ -85,6 +85,15 @@ class BG3World(World):
     # in our own world during pre_fill. Populated by items.create_all_items; the class-level
     # default keeps pre_fill safe if create_items never ran (e.g. some tracker paths).
     local_filler: list[items.BG3Item] = []
+
+    # Companion shuffle roll (see companions.py), made on first use so it
+    # draws from self.random after fill and leaves item placement untouched.
+    _companion_shuffle: dict[str, dict[str, Any]] | None = None
+
+    def get_companion_shuffle(self) -> dict[str, dict[str, Any]]:
+        if self._companion_shuffle is None:
+            self._companion_shuffle = companions.roll(self.random)
+        return self._companion_shuffle
 
     def generate_early(self) -> None:
         # UT re-gen passthrough: restore options recorded in slot_data.
@@ -209,7 +218,16 @@ class BG3World(World):
         # containers_dump.json coordinate anchors - so it is added here directly.
         slot_data["dev_debug_on"] = bool(self.options.dev_debug_on)
         slot_data["seed_name"] = str(self.multiworld.seed_name)
+        # Not an option and not replayed by UT: cosmetic/class roll the mod
+        # applies on each companion's first recruit.
+        slot_data["companion_shuffle"] = self.get_companion_shuffle()
         return slot_data
+
+    def write_spoiler(self, spoiler_handle) -> None:
+        spoiler_handle.write(f"\n\nCompanion shuffle ({self.player_name}):\n")
+        for name, roll in self.get_companion_shuffle().items():
+            spoiler_handle.write(f"    {name}: {roll['class']} ({roll['subclass']}), "
+                                 f"wearing {roll['outfit']}'s camp clothes\n")
 
     def generate_output(self, output_directory: str) -> None:
         # Emit a .apbg3 connect file next to the other seed output. The
