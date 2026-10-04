@@ -126,18 +126,27 @@ class QuestSanity(Choice):
 
 class ContainerSanity(Choice):
     """
-    Whether opening containers should be locations. Only value 2 does anything: it turns every
-    openable container placed in a Prologue/Act 1-3 level into a check (~9,600 of them;
-    skeletons and bone piles only where a run has opened them). Exists for testing.
+    Whether opening containers should be locations. It turns every
+    openable container placed in a Prologue/Act 1-3 level into a check.
     Don't do this. Very unstable, likely broken.
 
-    Containersanity location count - Halsin: 1749, Wwargaz: 2610, Myrkul: 4901, Netherbrain: 9956
+    Containersanity location count - Halsin: 1760, Wwargaz: 2673, Myrkul: 5217, Netherbrain: 10142
     """
     display_name = "Containersanity"
     option_off = 0
     option_no_really_dont_do_this = 1
     option_i_suppose_if_you_insist = 2
     default = option_off
+
+class ContainerHighlight(Toggle):
+    """
+    Highlights containers in the world so you can find them. This is rather disruptive so is only
+    recommended if you are using Containersanity. Additionally, many containers will be highlighted
+    that are not actually locations - some are unreachable or bugged or whatever. The highlight
+    only knows whether things "could" be locations.
+    """
+    display_name = "Container Highlight"
+    default = False
 
 class StatSanity(Choice):
     """
@@ -385,6 +394,7 @@ class BG3Options(PerGameCommonOptions):
     killsanity_strictness: KillSanityStrictness
     questsanity: QuestSanity
     containersanity: ContainerSanity
+    container_highlight: ContainerHighlight
     statsanity: StatSanity
     statsanity_boost_by: StatSanityBoostBy
     characters_in_logic: CharactersInLogic

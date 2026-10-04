@@ -12,7 +12,8 @@ from .equipment import EQUIPMENT
 
 FILLER_EQUIPMENT = [
     ["Lockpick", "e32a200c-5b63-414d-ae57-00e7b38f125b"],
-    ["Supply Pack", "a24a2ca2-a213-424c-833d-47c79934c0ce"],
+    ["Supply Pack", "398e7328-ce90-4c02-94a2-93341fac499a"],
+#    ["Supply Pack", "a24a2ca2-a213-424c-833d-47c79934c0ce"],
     ["Trap Disarm Pack", "22c74b5e-bef2-41b1-b9ed-f4acc766d4ee"],
     ["Is that blood? No, nevermind.", "809f228e-8d2b-46b8-8a33-51181505bc61"],
     # Gold wire format is "Gold-<digits>" (the client appends "-n" to make
@@ -121,7 +122,7 @@ class BG3Item(Item):
     game = "Baldur's Gate 3"
 
 
-# Ontop of our regular itempool, our world must be able to create arbitrary amounts of filler as requested by core.
+# On top of our regular itempool, our world must be able to create arbitrary amounts of filler as requested by core.
 # To do this, it must define a function called world.get_filler_item_name(), which we will define in world.py later.
 # For now, let's make a function that returns the name of a random filler item here in items.py.
 def get_random_filler_item_name(world: BG3World) -> str:

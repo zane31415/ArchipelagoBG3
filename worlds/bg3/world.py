@@ -227,6 +227,9 @@ class BG3World(World):
         # containers_dump.json coordinate anchors - so it is added here directly.
         slot_data["dev_debug_on"] = bool(self.options.dev_debug_on)
         slot_data["seed_name"] = str(self.multiworld.seed_name)
+        # Not a generation option either: the mod glows unopened containers while
+        # this is on (ap_options.json key "container_highlight").
+        slot_data["container_highlight"] = bool(self.options.container_highlight)
         # Not in _UT_GEN_OPTION_KEYS either: the mod applies these on each
         # companion's first recruit; they don't touch generation. An entry
         # missing "outfit" or "class_uuid" means that half is off.
