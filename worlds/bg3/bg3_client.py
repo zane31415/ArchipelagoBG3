@@ -31,7 +31,9 @@ bugged_locations = ["Victory_Halsin", "Victory_Wwargaz", "Victory_Myrkul", "Vict
 bad_states = []
 act1bosses = ["Hag: Kill Auntie Ethel", "Village: Kill Well Spider Queen", "Underdark: Kill Spectator", "Underdark: Kill Bulette", "Grym: Kill Nere", "Forge: Kill Grym", "Creche: Kill Ch'r'ai W'wargaz"]
 act2bosses = ["East Act 2: Kill Shambling Mound", "Reithwin: Kill Cursed Kuo-Toa Chief", "HoH: Kill Malus Thorm", "Tollhouse: Kill Gerringothe Thorm", "Brewery: Kill Thisobald Thorm", "Reithwin: Kill Ch'r'ai Tska'an", "Shar: Kill Yurgir", "Shar: Kill Balthazar", "Colony Showdown: Kill Myrkul"]
-act3bosses = ["Endgame: Kill the Netherbrain"]
+act3bosses = ["Lower City Sewers: Kill 'Jaheira'", "Elfsong Basement: Kill Ch'r'ai Har'rak", "Sorcerous Sundries: Kill Lorroakan", "House of Hope: Kill Raphael",
+    "Lower City East: Kill Mystic Carrion", "Wyrmway: Kill Ansur", "Murder Tribunal: Kill Sarevok Anchev", "Cazador's Palace: Kill Cazador Szarr", "Steel Watch Foundry: Kill Steel Watcher Titan",
+    "House of Grief: Kill Viconia DeVir", "Undercity Ruins: Kill Orin", "Wyrm's Crossing: Kill Gortash", "Endgame: Kill the Netherbrain"]
 goalbosses = act1bosses + act2bosses + act3bosses
 goal = -1
 bossmap = {
@@ -52,7 +54,19 @@ bossmap = {
     "Yurgir": "Shar: Kill Yurgir",
     "Balthazar": "Shar: Kill Balthazar",
     "Myrkul": "Colony Showdown: Kill Myrkul",
-
+    
+    "'Jaheira'": "Lower City Sewers: Kill 'Jaheira'",
+    "Ch'r'ai Har'rak": "Elfsong Basement: Kill Ch'r'ai Har'rak",
+    "Lorroakan": "Sorcerous Sundries: Kill Lorroakan",
+    "Raphael": "House of Hope: Kill Raphael",
+    "Mystic Carrion": "Lower City East: Kill Mystic Carrion",
+    "Ansur": "Wyrmway: Kill Ansur",
+    "Sarevok": "Murder Tribunal: Kill Sarevok Anchev",
+    "Cazador": "Cazador's Palace: Kill Cazador Szarr",
+    "Steel Watcher Titan": "Steel Watch Foundry: Kill Steel Watcher Titan",
+    "Viconia": "House of Grief: Kill Viconia DeVir",
+    "Orin": "Undercity Ruins: Kill Orin",
+    "Gortash": "Wyrm's Crossing: Kill Gortash",
     "Netherbrain": "Endgame: Kill the Netherbrain"
 }
 

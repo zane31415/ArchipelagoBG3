@@ -90,15 +90,23 @@ def create_regular_locations(world: BG3World) -> None:
     astral = world.get_region("Astral Plane")
     rivington = world.get_region("Rivington")
     wyrms_crossing = world.get_region("Wyrm's Crossing")
-    lower_city = world.get_region("Lower City")
-    lower_city_sewers = world.get_region("Lower City Sewers")
-    ancient_lair = world.get_region("Ancient Lair")
-    undercity_ruins = world.get_region("Undercity Ruins")
+    lower_city_east = world.get_region("Lower City East")
+    sorcerous_sundries = world.get_region("Sorcerous Sundries")
     elfsong_basement = world.get_region("Elfsong Basement")
+    house_of_hope = world.get_region("House of Hope")
+    lower_city_central = world.get_region("Lower City Central")
+    blushing_mermaid = world.get_region("Blushing Mermaid")
+    cazador = world.get_region("Cazador")
+    counting_house = world.get_region("Counting House")
+    iron_throne = world.get_region("Iron Throne")
+    lower_city_west = world.get_region("Lower City West")
+    steel_watch_foundry = world.get_region("Steel Watch Foundry")
+    house_of_grief = world.get_region("House of Grief")
+    lower_city_sewers = world.get_region("Lower City Sewers")
+    undercity_ruins = world.get_region("Undercity Ruins")
+    ancient_lair = world.get_region("Ancient Lair")
     murder_tribunal = world.get_region("Murder Tribunal")
     endgame = world.get_region("Endgame")
-    # house_of_hope = world.get_region("House of Hope")
-    iron_throne = world.get_region("Iron Throne")
 
     tutorial_location_names = []
     for loc in allowed_locs:
@@ -296,12 +304,26 @@ def create_regular_locations(world: BG3World) -> None:
                 wyrms_crossing_location = get_location_names_with_ids(wyrms_crossing_location_names)
                 wyrms_crossing.add_locations(wyrms_crossing_location, BG3Location)
 
-                lower_city_location_names = []
+                lower_city_east_location_names = []
                 for loc in allowed_locs:
-                    if (loc[2] == 'lower_city' and isSanityActive(loc[1], world)):
-                        lower_city_location_names.append(loc[0])
-                lower_city_location = get_location_names_with_ids(lower_city_location_names)
-                lower_city.add_locations(lower_city_location, BG3Location)
+                    if (loc[2] == 'lower_city_east' and isSanityActive(loc[1], world)):
+                        lower_city_east_location_names.append(loc[0])
+                lower_city_east_location = get_location_names_with_ids(lower_city_east_location_names)
+                lower_city_east.add_locations(lower_city_east_location, BG3Location)
+
+                lower_city_central_location_names = []
+                for loc in allowed_locs:
+                    if (loc[2] == 'lower_city_central' and isSanityActive(loc[1], world)):
+                        lower_city_central_location_names.append(loc[0])
+                lower_city_central_location = get_location_names_with_ids(lower_city_central_location_names)
+                lower_city_central.add_locations(lower_city_central_location, BG3Location)
+
+                lower_city_west_location_names = []
+                for loc in allowed_locs:
+                    if (loc[2] == 'lower_city_west' and isSanityActive(loc[1], world)):
+                        lower_city_west_location_names.append(loc[0])
+                lower_city_west_location = get_location_names_with_ids(lower_city_west_location_names)
+                lower_city_west.add_locations(lower_city_west_location, BG3Location)
 
                 lower_city_sewers_location_names = []
                 for loc in allowed_locs:
@@ -310,6 +332,55 @@ def create_regular_locations(world: BG3World) -> None:
                 lower_city_sewers_location = get_location_names_with_ids(lower_city_sewers_location_names)
                 lower_city_sewers.add_locations(lower_city_sewers_location, BG3Location)
 
+                house_of_hope_location_names = []
+                for loc in allowed_locs:
+                    if (loc[2] == 'house_of_hope' and isSanityActive(loc[1], world)):
+                        house_of_hope_location_names.append(loc[0])
+                house_of_hope_location = get_location_names_with_ids(house_of_hope_location_names)
+                house_of_hope.add_locations(house_of_hope_location, BG3Location)
+
+                sorcerous_sundries_location_names = []
+                for loc in allowed_locs:
+                    if (loc[2] == 'sorcerous_sundries' and isSanityActive(loc[1], world)):
+                        sorcerous_sundries_location_names.append(loc[0])
+                sorcerous_sundries_location = get_location_names_with_ids(sorcerous_sundries_location_names)
+                sorcerous_sundries.add_locations(sorcerous_sundries_location, BG3Location)
+
+                blushing_mermaid_location_names = []
+                for loc in allowed_locs:
+                    if (loc[2] == 'blushing_mermaid' and isSanityActive(loc[1], world)):
+                        blushing_mermaid_location_names.append(loc[0])
+                blushing_mermaid_location = get_location_names_with_ids(blushing_mermaid_location_names)
+                blushing_mermaid.add_locations(blushing_mermaid_location, BG3Location)
+
+                cazador_location_names = []
+                for loc in allowed_locs:
+                    if (loc[2] == 'cazador' and isSanityActive(loc[1], world)):
+                        cazador_location_names.append(loc[0])
+                cazador_location = get_location_names_with_ids(cazador_location_names)
+                cazador.add_locations(cazador_location, BG3Location)
+
+                counting_house_location_names = []
+                for loc in allowed_locs:
+                    if (loc[2] == 'counting_house' and isSanityActive(loc[1], world)):
+                        counting_house_location_names.append(loc[0])
+                counting_house_location = get_location_names_with_ids(counting_house_location_names)
+                counting_house.add_locations(counting_house_location, BG3Location)
+
+                steel_watch_foundry_location_names = []
+                for loc in allowed_locs:
+                    if (loc[2] == 'steel_watch_foundry' and isSanityActive(loc[1], world)):
+                        steel_watch_foundry_location_names.append(loc[0])
+                steel_watch_foundry_location = get_location_names_with_ids(steel_watch_foundry_location_names)
+                steel_watch_foundry.add_locations(steel_watch_foundry_location, BG3Location)
+
+                house_of_grief_location_names = []
+                for loc in allowed_locs:
+                    if (loc[2] == 'house_of_grief' and isSanityActive(loc[1], world)):
+                        house_of_grief_location_names.append(loc[0])
+                house_of_grief_location = get_location_names_with_ids(house_of_grief_location_names)
+                house_of_grief.add_locations(house_of_grief_location, BG3Location)
+                
                 ancient_lair_location_names = []
                 for loc in allowed_locs:
                     if (loc[2] == 'ancient_lair' and isSanityActive(loc[1], world)):

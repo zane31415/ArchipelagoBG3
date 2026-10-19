@@ -102,7 +102,21 @@ ITEM_TUPLES = [
     ["Shar Trials", "Gate-SharTrials", 113, ItemClassification.progression, 2],
     ["Progressive Moonlight Towers", "Gate-ProgressiveMoonlightTowers", 114, ItemClassification.progression, 2],
     ["Act 3", "Gate-Act3", 115, ItemClassification.progression, 3],
-    
+    ["Lower City East", "Gate-LowerCityEast", 116, ItemClassification.progression, 3],
+    ["Lower City Sewers", "Gate-LowerCitySewers", 117, ItemClassification.progression, 3],
+    ["Elfsong Basement", "Gate-ElfsongBasement", 118, ItemClassification.progression, 3],
+    ["Sorcerous Sundries", "Gate-SorcerousSundries", 119, ItemClassification.progression, 3],
+    ["House of Hope", "Gate-HouseOfHope", 120, ItemClassification.progression, 3],
+    ["Murder Tribunal", "Gate-MurderTribunal", 121, ItemClassification.progression, 3],
+    ["Blushing Mermaid", "Gate-BlushingMermaid", 122, ItemClassification.progression, 3],
+    ["Cazador's Palace", "Gate-CazadorPalace", 123, ItemClassification.progression, 3],
+    ["Counting House", "Gate-CountingHouse", 124, ItemClassification.progression, 3],
+    ["Steel Watch Foundry", "Gate-SteelWatchFoundry", 125, ItemClassification.progression, 3],
+    ["House of Grief", "Gate-HouseOfGrief", 126, ItemClassification.progression, 3],
+    ["Undercity Ruins", "Gate-UndercityRuins", 127, ItemClassification.progression, 3],
+    ["Ancient Lair", "Gate-AncientLair", 128, ItemClassification.progression, 3],
+    ["Endgame", "Gate-Endgame", 129, ItemClassification.progression, 3]
+
 ] + [[item[0], item[1], index + 1000, ItemClassification.useful, item[2]] for index, item in enumerate(EQUIPMENT)] \
   + [[item[0], item[1], index + 5000, ItemClassification.filler, 0] for index, item in enumerate(FILLER_EQUIPMENT)] \
   + [[item[0], item[1], index + 7000, ItemClassification.trap, 0] for index, item in enumerate(TRAP_OPTIONS)] 
@@ -193,6 +207,20 @@ def create_all_items(world: BG3World) -> None:
                 itempool += [world.create_item("Progressive Moonlight Towers")]
                 if (world.options.goal != world.options.goal.option_kill_myrkul and world.options.goal != world.options.goal.option_act2_user_defined_fights):
                     itempool += [world.create_item("Act 3")]
+                    itempool += [world.create_item("Lower City East")]
+                    itempool += [world.create_item("Lower City Sewers")]
+                    itempool += [world.create_item("Elfsong Basement")]
+                    itempool += [world.create_item("Sorcerous Sundries")]
+                    itempool += [world.create_item("House of Hope")]
+                    itempool += [world.create_item("Murder Tribunal")]
+                    itempool += [world.create_item("Blushing Mermaid")]
+                    itempool += [world.create_item("Cazador's Palace")]
+                    itempool += [world.create_item("Counting House")]
+                    itempool += [world.create_item("Steel Watch Foundry")]
+                    itempool += [world.create_item("House of Grief")]
+                    itempool += [world.create_item("Undercity Ruins")]
+                    itempool += [world.create_item("Ancient Lair")]
+                    itempool += [world.create_item("Endgame")]
            
             
     if (world.options.statsanity != world.options.statsanity.option_off):

@@ -121,26 +121,31 @@ def create_all_regions(world: BG3World) -> None:
     astral = Region("Astral Plane", world.player, world.multiworld)
     rivington = Region("Rivington", world.player, world.multiworld)
     wyrms_crossing = Region("Wyrm's Crossing", world.player, world.multiworld)
-    lower_city = Region("Lower City", world.player, world.multiworld)
+    lower_city_east = Region("Lower City East", world.player, world.multiworld)
+    lower_city_central = Region("Lower City Central", world.player, world.multiworld)
+    lower_city_west = Region("Lower City West", world.player, world.multiworld)
+
+    blushing_mermaid = Region("Blushing Mermaid", world.player, world.multiworld)
     lower_city_sewers = Region("Lower City Sewers", world.player, world.multiworld)
     ancient_lair = Region("Ancient Lair", world.player, world.multiworld)
     undercity_ruins = Region("Undercity Ruins", world.player, world.multiworld)
     elfsong_basement = Region("Elfsong Basement", world.player, world.multiworld)
     murder_tribunal = Region("Murder Tribunal", world.player, world.multiworld)
     endgame = Region("Endgame", world.player, world.multiworld)
-    # house_of_hope = Region("House of Hope", world.player, world.multiworld)
-    # steel watch foundry
-    # counting house
-    # szarr palace
-    # blushing mermaid
-    # house of grief
-    # upper city
+    sorcerous_sundries = Region("Sorcerous Sundries", world.player, world.multiworld)
+    house_of_hope = Region("House of Hope", world.player, world.multiworld)
+    cazador = Region("Cazador", world.player, world.multiworld)
+    counting_house = Region("Counting House", world.player, world.multiworld)
+    steel_watch_foundry = Region("Steel Watch Foundry", world.player, world.multiworld)
+    house_of_grief = Region("House of Grief", world.player, world.multiworld)
     iron_throne = Region("Iron Throne", world.player, world.multiworld)
 
     # Let's put all these regions in a list.
     regions = [tutorial, beach, crypt, grove, blighted_village, underwell, goblin_camp, inside_goblin_camp, waukeen, zhentarim_basement, hag, underdark, grymforge, monastery, creche, \
             east_act2, west_act2, masons_guild, last_light, last_light_basement, moonrise, moonrise_rooftop, shar_gauntlet, mindflayer, \
-            astral, rivington, wyrms_crossing, lower_city, lower_city_sewers, ancient_lair, undercity_ruins, elfsong_basement, murder_tribunal, endgame, iron_throne]
+            astral, rivington, wyrms_crossing, lower_city_west, lower_city_central, lower_city_east, blushing_mermaid, cazador, counting_house, \
+            steel_watch_foundry, house_of_hope, sorcerous_sundries, lower_city_sewers, ancient_lair, undercity_ruins, elfsong_basement, murder_tribunal, \
+            house_of_grief, endgame, iron_throne]
 
     # We now need to add these regions to multiworld.regions so that AP knows about their existence.
     world.multiworld.regions += regions
@@ -177,21 +182,29 @@ def connect_regions(world: BG3World) -> None:
     astral = world.get_region("Astral Plane")
     rivington = world.get_region("Rivington")
     wyrms_crossing = world.get_region("Wyrm's Crossing")
-    lower_city = world.get_region("Lower City")
-    lower_city_sewers = world.get_region("Lower City Sewers")
-    ancient_lair = world.get_region("Ancient Lair")
-    undercity_ruins = world.get_region("Undercity Ruins")
+    lower_city_east = world.get_region("Lower City East")
+    sorcerous_sundries = world.get_region("Sorcerous Sundries")
     elfsong_basement = world.get_region("Elfsong Basement")
+    house_of_hope = world.get_region("House of Hope")
+    lower_city_central = world.get_region("Lower City Central")
+    blushing_mermaid = world.get_region("Blushing Mermaid")
+    cazador = world.get_region("Cazador")
+    counting_house = world.get_region("Counting House")
+    iron_throne = world.get_region("Iron Throne")
+    lower_city_west = world.get_region("Lower City West")
+    steel_watch_foundry = world.get_region("Steel Watch Foundry")
+    house_of_grief = world.get_region("House of Grief")
+    lower_city_sewers = world.get_region("Lower City Sewers")
+    undercity_ruins = world.get_region("Undercity Ruins")
+    ancient_lair = world.get_region("Ancient Lair")
     murder_tribunal = world.get_region("Murder Tribunal")
     endgame = world.get_region("Endgame")
-    # house_of_hope = world.get_region("House of Hope")
-    iron_throne = world.get_region("Iron Throne")
 
     _connect(tutorial, beach, "Tutorial to Beach", world, level_fragments=1, block_items=["Nautiloid Control Panel"]) # Level 2
     _connect(beach, crypt, "Beach to Crypt", world, block_items=["Wither's Crypt"])
     _connect(beach, grove, "Beach to Grove", world, level_fragments=3) # Level 3
     _connect(beach, blighted_village, "Beach to Blighted Village", world, level_fragments=3) # Level 3
-    _connect(blighted_village, underwell, "Blighted Village to Underwell", world, level_fragments=3, block_items=["Blighted Village"]) # Level 4
+    _connect(blighted_village, underwell, "Blighted Village to Underwell", world, level_fragments=6, block_items=["Blighted Village"]) # Level 4
     _connect(blighted_village, goblin_camp, "Blighted Village to Goblin Camp", world, level_fragments=8) # Level 4.5
     _connect(goblin_camp, inside_goblin_camp, "Goblin Camp to Inside Goblin Camp", world, level_fragments=8, block_items=["Goblin Camp"]) # Level 4.5
     _connect(blighted_village, hag, "Blighted Village to Hag", world, level_fragments=10, stats=4, block_items=["Hag's Fireplace"]) # Level 5
@@ -221,15 +234,34 @@ def connect_regions(world: BG3World) -> None:
             if (world.options.goal != world.options.goal.option_kill_myrkul
                 and world.options.goal != world.options.goal.option_act2_user_defined_fights):
                 _connect(mindflayer, astral, "Mindflayer Colony to Astral Plane", world, level_fragments=34, block_items=["Act 3"])
-                _connect(astral, rivington, "Astral Plane to Rivington", world)#, block_items=["Rivington"])
-                _connect(rivington, wyrms_crossing, "Rivington to Wyrm's Crossing", world)#, block_items=["Wyrm's Crossing"])
-                _connect(wyrms_crossing, lower_city, "Wyrm's Crossing to Lower City", world, level_fragments=34)#, block_items=["Lower City"])
-                _connect(lower_city, lower_city_sewers, "Lower City to Lower City Sewers", world)#, block_items=["Lower City Sewers"])
-                _connect(lower_city, ancient_lair, "Lower City to Ancient Lair", world)#, block_items=["Ancient Lair"])
-                _connect(lower_city_sewers, undercity_ruins, "Lower City Sewers to Undercity Ruins", world)#, block_items=["Undercity Ruins"])
-                _connect(lower_city, elfsong_basement, "Lower City to Elfsong Basement", world)#, block_items=["Elfsong Basement"])
-                _connect(lower_city, murder_tribunal, "Lower City to Murder Tribunal", world)#, block_items=["Murder Tribunal"])
-                _connect(lower_city, iron_throne, "Lower City to Iron Throne", world)#, block_items=["Iron Throne"])
- #               _connect(lower_city, house_of_hope, "Lower City to House of Hope", world, block_items=["House of Hope"])
-                _connect(lower_city, endgame, "Lower City to Endgame", world, level_fragments=38)#, block_items=["Endgame"])
+                _connect(astral, rivington, "Astral Plane to Rivington", world)
+                _connect(rivington, wyrms_crossing, "Rivington to Wyrm's Crossing", world)#, block_items=["Wyrm's Crossing"]) - talking to the bridge lady?
+                _connect(wyrms_crossing, lower_city_east, "Wyrm's Crossing to Lower City East", world, level_fragments=38, block_items=["Lower City East"])
+                _connect(lower_city_east, lower_city_sewers, "Lower City East to Lower City Sewers", world, block_items=["Lower City Sewers"])
+                _connect(lower_city_east, elfsong_basement, "Lower City East to Elfsong Basement", world, block_items=["Elfsong Basement"])
+                _connect(lower_city_east, sorcerous_sundries, "Lower City East to Sorcerous Sundries", world, block_items=["Sorcerous Sundries"])
+                _connect(lower_city_east, house_of_hope, "Lower City East to House of Hope", world, block_items=["House of Hope"])
+                _connect(lower_city_east, murder_tribunal, "Lower City East to Murder Tribunal", world, block_items=["Murder Tribunal"])
+                # lower city east
+
+
+                _connect(lower_city_east, lower_city_central, "Lower City East to Lower City Central", world)#, block_items=["Lower City Central"]) -- would need a line
+                _connect(lower_city_central, iron_throne, "Lower City Central to Iron Throne", world)#, block_items=["Iron Throne"]) -- need to do the door for this to make sense
+                _connect(lower_city_central, blushing_mermaid, "Lower City Central to Blushing Mermaid", world, block_items=["Blushing Mermaid"])
+                _connect(lower_city_central, cazador, "Lower City Central to Cazador", world, block_items=["Cazador's Palace"])
+                _connect(lower_city_central, counting_house, "Lower City Central to Counting House", world, block_items=["Counting House"])
+                # lower city central
+
+
+                _connect(lower_city_central, lower_city_west, "Lower City Central to Lower City West", world)#, block_items=["Lower City West"]) -- would need a line
+                _connect(lower_city_west, steel_watch_foundry, "Lower City West to Steel Watch Foundry", world, block_items=["Steel Watch Foundry"])
+                _connect(lower_city_west, house_of_grief, "Lower City West to House of Grief", world, block_items=["House of Grief"])
+                # lower city west
+
+
+                # lower city sewers
+                _connect(lower_city_sewers, undercity_ruins, "Lower City Sewers to Undercity Ruins", world, block_items=["Murder Tribunal", "Undercity Ruins"])
+                _connect(lower_city_sewers, ancient_lair, "Lower City Sewers to Ancient Lair", world, block_items=["Ancient Lair"])
+
+                _connect(undercity_ruins, endgame, "Undercity Ruins to Endgame", world, block_items=["Endgame"])
     

@@ -1,8 +1,8 @@
 """Containersanity wiring: turn containers.py rows into AP locations.
 
-containers.py is *generated* data (every container instance placed in a level,
-with its instance UUID, region and world position). This module is the
-hand-written glue that turns those rows into the three shapes the rest of the
+containers.py is the data (every container instance placed in a level, with
+its instance UUID, region and position, and the flags that decide which rows
+count). This module is the glue that turns those rows into the three shapes the rest of the
 world already speaks:
 
     CONTAINER_LOCATION_ID_REGION      like locationids.LOCATION_NAME_ID_REGION
@@ -22,9 +22,10 @@ ap_out.json, which is the key of CONTAINER_GAME_EVENT_TO_LOCATIONS.
 Scope note: NAME_TO_ID and the game-event map carry *every* row, so the client
 can always resolve something the game reports even if this seed didn't create
 that location. ID_REGION -- the list locations.py actually creates from --
-carries only containers.select(), which drops cinematic-only levels (flag "C")
-and variant/duplicate levels (flag "V"); those are not reachable in a normal
-playthrough, so an item placed there would be lost.
+carries only containers.select(), which drops every row flagged as unreachable,
+unconfirmed or out of scope (see the flag list in containers.py); an item placed
+on one of those would be lost. Its region is containers.logic_region(), which is
+not always the region in the location's name.
 """
 from __future__ import annotations
 

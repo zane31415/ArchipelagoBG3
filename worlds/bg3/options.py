@@ -53,6 +53,18 @@ class UserDefinedFights(OptionSet):
         "Yurgir",
         "Balthazar",
         "Myrkul",
+        "'Jaheira'",
+        "Ch'r'ai Har'rak",
+        "Lorroakan",
+        "Raphael",
+        "Mystic Carrion",
+        "Ansur",
+        "Sarevok",
+        "Cazador",
+        "Steel Watcher Titan",
+        "Viconia",
+        "Orin",
+        "Gortash", 
         "Netherbrain"
     ]
     display_name = "User Defined Fights"
@@ -72,6 +84,18 @@ class UserDefinedFights(OptionSet):
         "Yurgir",
         "Balthazar",
         "Myrkul",
+        "'Jaheira'",
+        "Ch'r'ai Har'rak",
+        "Lorroakan",
+        "Raphael",
+        "Mystic Carrion",
+        "Ansur",
+        "Sarevok",
+        "Cazador",
+        "Steel Watcher Titan",
+        "Viconia",
+        "Orin",
+        "Gortash", 
         "Netherbrain"}
 
 class KillSanity(Choice):
@@ -83,7 +107,7 @@ class KillSanity(Choice):
     and are not likely to be missed by advancing plot. There still do exist some fights that are technically missable (paladins, Nere, etc), but
     only by transitions that have explicit warnings on them.
 
-    Nonmissable Hostiles Location count - Halsin: 156, Wwargaz: 287, Myrkul: 535, Netherbrain: Not implemented yet
+    Nonmissable Hostiles Location count - Halsin: 151, Wwargaz: 282, Myrkul: 522, Netherbrain: 971
     """
     display_name = "Killsanity"
     option_off = 0
@@ -93,7 +117,7 @@ class KillSanity(Choice):
     #option_missable_nongood = 4
     #option_nonmissable_scorched_earth = 5
     #option_everything_everywhere_they_all_die = 6
-    default = option_off
+    default = option_all_nonmissable_hostiles
 
 class KillSanityStrictness(Choice):
     """
@@ -115,22 +139,25 @@ class QuestSanity(Choice):
     Due to the nature of the branching of BG3 paths, many quests had to have choices as to what options were viable.
     Currently the only option is "Most Content" - skill checks are not expected to be passed _unless_ future content depends on it.
 
-    Most Content Location count - Halsin: 180, Wwargaz: 284, Myrkul: 350, Netherbrain: Not implemented yet
+    Most Content Location count - Halsin: 178, Wwargaz: 281, Myrkul: 346, Netherbrain: 559
     """
     display_name = "Questsanity"
     option_off = 0
     option_most_content = 1
     #option_random_alignment = 2
     #option_progressive_count = 3
-    default = option_most_content
+    default = option_off
 
 class ContainerSanity(Choice):
     """
     Whether opening containers should be locations. It turns every
     openable container placed in a Prologue/Act 1-3 level into a check.
-    Don't do this. Very unstable, likely broken.
+    Caveats/Disclaimers:
+    Locations that require stealing are limited in Act 1, but relaxed in Act 2+3.
+    Destroying a container also sends the check.
+    Not all containers are locations - some are bugged or broken or inaccessible.
 
-    Containersanity location count - Halsin: 1760, Wwargaz: 2673, Myrkul: 5217, Netherbrain: 10142
+    Containersanity location count - Halsin: 1773, Wwargaz: 2683, Myrkul: 5245, Netherbrain: 10575
     """
     display_name = "Containersanity"
     option_off = 0
@@ -235,6 +262,7 @@ class SyncMethod(Choice):
     """
 
     display_name = "SyncMethod"
+    visibility = Visibility.none
 
     option_scroll_tav = 0
     option_any_action_tav = 1
@@ -307,7 +335,7 @@ class LocalFillPercent(Range):
 
 class EnabledTraps(OptionSet):
     """
-    Which kinds of traps should be enabled.
+    Which kinds of traps should be enabled. Confusion traps are highly recommended to be disabled- it can make towns hostile. Save often.
     """
     valid_keys = ["Monster", "Bleeding", "Stun", "Blinded", "Confusion", "Sussur", "Clown"]
     display_name = "Enabled Trap List"
@@ -325,7 +353,7 @@ class RandomizeCompanionClasses(Toggle):
     If true, each recruitable companion starts at a random class and subclass instead of their
     usual one (Lae'zel the Wizard, Karlach the Bard, ...). Applied when they are first recruited;
     only level 1 is built for you, later levels are yours to pick. Your own character is never
-    changed. Experimental.
+    changed.
     """
     display_name = "Randomize Companion Classes"
     default = False
@@ -336,6 +364,7 @@ class RandomizeCompanionClothes(DefaultOnToggle):
     underwear, applied when they are first recruited. Your own character is never changed.
     """
     display_name = "Randomize Companion Clothes"
+    default = False
 
 class DevDebugOn(Toggle):
     """
@@ -344,14 +373,6 @@ class DevDebugOn(Toggle):
     visibility = Visibility.none
     display_name = "DevDebugOn"
     default = False
-
-#class ObjectsAsChecks(Toggle):
-#    """
-#    Makes all rare+ items into AP items. This adds more locations into the pool. Currently unimplemented.
-#    """
-#
-#    display_name = "Objects as Checks"
-#    default = False
 
 
 #class FeatsAsItems(Toggle):
