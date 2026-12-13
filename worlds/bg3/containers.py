@@ -1621,7 +1621,7 @@ BG3_CONTAINER_LIST = [
     [1380, "065f8033-4071-46a0-848c-d9f11d4e483a", "LOOT_GEN_Backpack_A_Posed_A_003", "WLD_Main_A", "Act1", "grove", "Backpack", "Backpack 5", 169.5, 30.4, 510.1, "OBJ_Backpack", "bag", "O"],
     [1381, "162f7fe7-9f89-47fd-9549-2f92bf82ea2f", "LOOT_GEN_Backpack_A_Posed_A_004", "WLD_Main_A", "Act1", "grove", "Backpack", "Backpack 6", 86.5, 10.0, 72.0, "OBJ_Backpack", "bag", "O"],
     [1382, "842ac4d5-4484-4555-8be6-62330bb5369e", "LOOT_GEN_Backpack_A_Posed_A_007", "WLD_Main_A", "Act1", "grove", "Backpack", "Backpack 7", 167.3, 22.6, 419.8, "OBJ_Backpack", "bag", "O"],
-    [1383, "a42989b0-a946-4ca8-9852-a85e5a2f7f9a", "LOOT_GEN_Backpack_A_Posed_A_Colorvar_A_000", "WLD_Main_A", "Act1", "grove", "Backpack", "Backpack 8", 64.6, 26.9, 399.3, "OBJ_Backpack", "bag", "O"],
+    [1383, "a42989b0-a946-4ca8-9852-a85e5a2f7f9a", "LOOT_GEN_Backpack_A_Posed_A_Colorvar_A_000", "WLD_Main_A", "Act1", "blighted_village", "Backpack", "Backpack 3", 64.6, 26.9, 399.3, "OBJ_Backpack", "bag", "O"],
     [1384, "9d862abf-0998-428c-b60a-5feb11b1e785", "REF_CONT_Chest_A_Gold_001", "WLD_Main_A", "Act1", "grove", "Wicker Chest", "Wicker Chest 8", 40.8, 15.9, 64.8, "OBJ_Chest_Wicker_Small", "chest", "O"],
     [1385, "d6fbc78c-31c9-4e89-b64d-b2c0858eccb0", "REF_CONT_Chest_A_Wood_000", "WLD_Main_A", "Act1", "grove", "Wooden Chest", "Wooden Chest 4", 356.3, -0.1, 530.2, "OBJ_Chest_Wood", "chest", "O"],
     [1389, "418d240e-eeab-4faf-9a5d-fd5ae4c29e5c", "S_DEN_AdventurerChest", "WLD_Main_A", "Act1", "grove", "Adventurer's Chest", "Adventurer's Chest", 160.6, 19.8, 542.1, "OBJ_Chest_Wood", "chest", "LKNO"],
@@ -15880,15 +15880,16 @@ def location_name(row):
 # river:
 #   969 970 971 980   barrels and a chest below the crypt cliff (971 was "beach"
 #                     until 2026-09-28)
-#   1382 1383         two backpacks on the approach road (1374, the sack beside
-#                     them, is Blighted Village since 2026-09-28)
+#   1382              a backpack on the approach road (1374, a sack nearby, is
+#                     Blighted Village since 2026-09-28, and 1383, the other
+#                     backpack, since 2026-12-12)
 #   1408 1385         S_DEN_HarpyNest, the riverside chest
 #   1396              S_DEN_BeachChest (deleted 09-21, restored 09-22: it opened)
 #   1397 1398         S_DEN_BuriedChest_01/_02 (dig spots, nobody owns them)
 # The goblin transport barrels (1391-1395) were early until 2026-09-21. They are
 # part of the tieflings leaving, so they are late now.
 EARLY_GROVE_IDS = frozenset({
-    969, 970, 971, 980, 1382, 1383, 1385, 1396, 1397, 1398, 1408,
+    969, 970, 971, 980, 1382, 1385, 1396, 1397, 1398, 1408,
 })
 
 
