@@ -15629,10 +15629,6 @@ SUBAREA_DISPLAY = [
     # Owlbear Cave. The cave is entered from the Blighted Village side, so the region
     # key stays blighted_village.
     ("WLD_Main_A", -400.0, -280.0, -180.0, -60.0, "Owlbear Cave"),
-    # The Risen Road toll house building above ground, next to Waukeen's Rest (owner,
-    # 2026-09-28). The building only: the barrels and crates just outside it at
-    # z < 612 read Waukeen's Rest. Region stays waukeen.
-    ("WLD_Plains_D", -135.0, -110.0, 612.0, 630.0, "Toll House"),
     # The House of Healing morgue, under the building but stored in the interior band
     # (the level's own S_TWN_Hospital_Morgue_SUB trigger covers it). Region stays
     # west_act2. Two levels hold its rows.
@@ -15783,10 +15779,21 @@ BLUSHING_MERMAID = [
     (-104.4, -87.3), (-119.9, -102.7), (-120.4, -112.0), (-134.5, -112.0), (-141.1, -104.8),
     (-151.7, -113.6), (-159.8, -104.6), (-150.2, -94.9),
 ]
+# The Risen Road toll house, the building east of Waukeen's Rest where the Paladins
+# of Tyr stand (owner, 2026-12-12). This is WLD_Main_A's own S_PLA_TollhouseInterior
+# trigger polygon, in world coordinates. It used to be a box on the outbuilding west
+# of the inn, which is Waukeen's Rest. Its basement keeps the SUBAREA_DISPLAY
+# box. Region stays waukeen.
+RISEN_ROAD_TOLLHOUSE = [
+    (104.8, 569.5), (116.3, 570.1), (116.1, 559.2), (115.9, 546.2), (95.7, 546.1),
+    (95.5, 553.5), (100.1, 558.3), (104.7, 558.1),
+]
+WLD_SURFACE = ("WLD_Main_A", "WLD_Plains_D")
 CTY_SURFACE = ("CTY_Main_A", "CTY_LowerCity_A")
 BGO_SURFACE = ("BGO_Main_A", "BGO_WyrmsCrossing_C")
 SCL_SURFACE = ("SCL_Main_A", "SCL_RuinsBattlefield_G")
 POLYGON_DISPLAY = [
+    (WLD_SURFACE, RISEN_ROAD_TOLLHOUSE, "Toll House"),
     (SCL_SURFACE, HOUSE_OF_HEALING, "House of Healing"),
     (SCL_SURFACE, WANING_MOON, "Waning Moon"),
     (SCL_SURFACE, WANING_MOON_LAB, "Waning Moon"),
